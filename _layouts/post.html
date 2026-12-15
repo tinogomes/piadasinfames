@@ -1,0 +1,50 @@
+---
+layout: default
+---
+
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <div class="post-meta">
+      <span class="date">📅 {{ page.date | date: "%d/%m/%Y" }}</span>
+      {% if page.categories.size > 0 %}
+      <span class="category">📁 {{ page.categories.first }}</span>
+      {% endif %}
+      {% if page.tags.size > 0 %}
+      <span class="tags">
+        {% for tag in page.tags %}
+        #{{ tag }}
+        {% endfor %}
+      </span>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if page.image %}
+  <div class="post-image">
+    <img src="{{ page.image | absolute_url }}" alt="{{ page.title }}" loading="lazy">
+  </div>
+  {% endif %}
+
+  <div class="post-content">
+    {{ content }}
+  </div>
+
+  <footer class="post-footer">
+    {% if page.previous %}
+    <a href="{{ page.previous.url | absolute_url }}" class="nav-link prev">&laquo; {{ page.previous.title }}</a>
+    {% endif %}
+    {% if page.next %}
+    <a href="{{ page.next.url | absolute_url }}" class="nav-link next">{{ page.next.title }} &raquo;</a>
+    {% endif %}
+  </footer>
+
+  <div class="back-link">
+    <a href="/">← Voltar para o início</a>
+  </div>
+</article>
+
+<div class="search-box-inline">
+  <input type="text" id="local-search" placeholder="Buscar nesta página..." autocomplete="off">
+  <span class="results-count"></span>
+</div>

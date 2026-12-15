@@ -1,0 +1,48 @@
+---
+layout: default
+---
+
+<section class="hero">
+  <p>Onde a piada não leva ao riso, mas sim ao desespero.</p>
+  <p class="subtitle">A coleção imperfeita e ridiculamente burocrática de humor ácido e sarcasmo controlador.</p>
+</section>
+
+<section class="search-box">
+  <input type="text" id="global-search" placeholder="Digite o que busca...">
+  <button type="submit">🔍</button>
+</section>
+
+<section class="posts">
+  {% for post in paginator.posts %}
+  <article class="post-card">
+    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+    <div class="post-meta">
+      <span class="date">{{ post.date | date: "%d/%m/%Y" }}</span>
+      {% if post.categories.size > 0 %}
+      <span class="category">• {{ post.categories.first }}</span>
+      {% endif %}
+    </div>
+    <p class="excerpt">{{ post.excerpt | strip_html | truncatewords: 35 }}</p>
+  </article>
+  {% endfor %}
+</section>
+
+{% if paginator.total_pages > 1 %}
+<div class="pagination">
+  {% if paginator.previous_page %}
+  <a href="{{ paginator.previous_page_path | relative_url }}">&laquo Anterior</a>
+  {% endif %}
+  {% for page_num in (1..paginator.total_pages) %}
+  {% if page_num == paginator.page %}
+  <span class="current">{{ page_num }}</span>
+  {% elsif page_num == 1 %}
+  <a href="{{ '/' | relative_url }}">{{ page_num }}</a>
+  {% else %}
+  <a href="{{ '/page' | append: page_num | relative_url }}">{{ page_num }}</a>
+  {% endif %}
+  {% endfor %}
+  {% if paginator.next_page %}
+  <a href="{{ paginator.next_page_path | relative_url }}">Próxima &raquo;</a>
+  {% endif %}
+</div>
+{% endif %}

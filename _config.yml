@@ -1,0 +1,56 @@
+# Base configuration
+title: Piadas Infâmes
+description: "Onde a piada não leva ao riso, mas sim ao desespero. Uma coleção imperfeita e ridiculamente burocrática de humor ácido e sarcasmo controlador."
+
+# Author
+author:
+  name: Celestino Gomes
+  email: contato@piadasinfames.com.br
+
+# URL
+url: "https://piadasinfames.com.br"
+baseurl: "/"
+repository: "CelestinoGomes/piadasinfames"
+
+# Social
+social:
+  twitter: xiitinagogomes
+  github: CelestinoGomes
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+permalink: /:year/:month/:day/:title/
+
+# Pagination
+paginate: 10
+paginate_path: "/page/:num/"
+
+# Exclude from processing
+exclude:
+  - .git/
+  - .github/
+  - .claude/
+  - .devcontainer/Dockerfile
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - node_modules/
+  - package.json
+  - package-lock.json
+  - vendor/bundle/
+
+# Default layout
+defaults:
+  scope:
+    path: ""
+    type: "posts"
+  values:
+    layout: "post"
+
+# Plugins
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-paginate
+  - jekyll-feed

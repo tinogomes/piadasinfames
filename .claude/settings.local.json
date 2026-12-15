@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:docs.github.com)",
+      "WebFetch(domain:www.ostberg.dev)",
+      "WebFetch(domain:piadasinfames.com.br)",
+      "Bash(mkdir -p *)",
+      "Bash(bundle exec *)",
+      "Bash(gem install *)",
+      "Bash(bundle install *)",
+      "Bash(mkdir -p *",
+      "Bash(curl -s *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)"
+    ]
+  }
+}
